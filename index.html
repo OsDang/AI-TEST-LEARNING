@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Học Tập - Take Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN MODAL -->
+  <div id="login-modal" class="modal active">
+    <div class="modal-content">
+      <h2>Đăng nhập</h2>
+      <form id="login-form">
+        <label for="username">Tên đăng nhập</label>
+        <input id="username" type="text" placeholder="admin" required />
+        <label for="password">Mật khẩu</label>
+        <input id="password" type="password" placeholder="1234" required />
+        <button type="submit" class="btn save">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <header id="header" style="display: none;">
+    <nav>
+      <div class="nav-left">
+        <a href="#" class="nav-link" onclick="showSection('dashboard')">Dashboard</a>
+        <a href="#" class="nav-link" onclick="showSection('notes')">Ghi chú</a>
+        <a href="#" class="nav-link" onclick="showSection('books')">Quản lý sách</a>
+      </div>
+      <div class="nav-right">
+        <span id="user-display" class="nav-user"></span>
+        <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+      </div>
+    </nav>
+    <div class="brand">
+      <h1>📚 Study Notes Manager</h1>
+      <p>Ghi chú học tập thông minh, quản lý sách hiệu quả.</p>
+    </div>
+  </header>
+
+  <main id="main-content" style="display: none;">
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard-section" class="section hidden">
+      <div class="section-header">
+        <h2>📊 Dashboard</h2>
+      </div>
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <h3>Tổng số sách</h3>
+          <p class="stat-number" id="total-books">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Tổng số ghi chú</h3>
+          <p class="stat-number" id="total-notes">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Sách đã đánh dấu</h3>
+          <p class="stat-number" id="books-with-notes">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKS MANAGEMENT SECTION -->
+    <section id="books-section" class="section hidden">
+      <div class="section-header">
+        <h2>📖 Quản lý Sách</h2>
+      </div>
+      <form id="book-form" class="form-card">
+        <label for="book-title">Tên sách</label>
+        <input id="book-title" type="text" placeholder="Nhập tên sách" required />
+
+        <label for="book-author">Tác giả</label>
+        <input id="book-author" type="text" placeholder="Nhập tên tác giả" />
+
+        <label for="book-description">Mô tả</label>
+        <textarea id="book-description" rows="4" placeholder="Mô tả về sách..."></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn save">Thêm sách</button>
+          <button type="button" id="clear-book-btn" class="btn clear">Xóa form</button>
+        </div>
+      </form>
+
+      <div class="books-container">
+        <div id="books-list"></div>
+      </div>
+    </section>
+
+    <!-- NOTES SECTION -->
+    <section id="notes-section" class="section">
+      <div class="section-header">
+        <h2>📝 Tạo/Ghi chú mới</h2>
+      </div>
+      <form id="note-form" class="form-card">
+        <label for="note-book">Chọn sách</label>
+        <select id="note-book" required>
+          <option value="">-- Chọn sách --</option>
+        </select>
+
+        <label for="note-location">Vị trí (trang/chương)</label>
+        <input id="note-location" type="text" placeholder="Trang 15, Chương 2..." />
+
+        <label for="note-title">Tiêu đề ghi chú</label>
+        <input id="note-title" type="text" placeholder="Nhập tiêu đề" />
+
+        <label for="note-content">Nội dung</label>
+        <textarea id="note-content" rows="8" placeholder="Viết ghi chú của bạn ở đây..."></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn save">Lưu ghi chú</button>
+          <button type="button" id="clear-btn" class="btn clear">Xóa form</button>
+        </div>
+      </form>
+
+      <div class="section-header">
+        <h2>📋 Danh sách ghi chú</h2>
+        <input id="search-input" type="search" placeholder="Tìm kiếm ghi chú..." />
+      </div>
+      <div id="notes-container" class="notes-container"></div>
+    </section>
+  </main>
+
+  <footer id="footer" style="display: none;">
+    <p>Web học tập thông minh. Lưu trữ cục bộ, không cần server.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
